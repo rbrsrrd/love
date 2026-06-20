@@ -1,0 +1,425 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1b0c2e, #361242);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    padding: 15px;
+}
+
+.hearts-bg {
+    position: absolute;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    font-size: 22px;
+    color: rgba(255, 105, 180, 0.2);
+    animation: floatUp 6s linear infinite;
+    bottom: -50px;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    50% { opacity: 0.7; }
+    100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+}
+
+.card-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 440px; /* الحاوية مرنة ومتناسقة على الهواتف */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.scene {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.scene.active { display: flex; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* تنسيق وحجم إطار الفيديو والصور */
+.image-box {
+    width: 310px;
+    height: 310px;
+    border-radius: 35px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    border: 4px solid #ff5287;
+    margin-bottom: 25px;
+    background-color: #2b183a;
+}
+
+.image-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* التنسيق الجديد للصورة الدائرية الفخمة فوق المغلف */
+.envelope-top-img {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #ff5287;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    background: #2b183a;
+}
+
+.envelope-top-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.text-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid #ff5287;
+    padding: 15px 25px;
+    border-radius: 22px;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    margin-bottom: 25px;
+    max-width: 90%;
+}
+
+.buttons-box {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    width: 100%;
+    min-height: 70px;
+}
+
+.btn {
+    background: linear-gradient(145deg, #ff5287, #d62b62);
+    border: none;
+    padding: 14px 35px;
+    border-radius: 28px;
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 82, 135, 0.4);
+    transition: transform 0.1s ease-out;
+}
+
+/* إعدادات زر الهروب ليكون لحظياً وسريعاً جداً */
+#runaway-btn {
+    z-index: 9999;
+    transition: none !important; 
+}
+
+/* تعديل وضبط أبعاد المغلف والرسالة */
+.envelope-container {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.letter {
+    position: absolute;
+    bottom: 5px;
+    left: 15px;
+    width: 290px;
+    height: 150px;
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 18px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    z-index: 2;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), height 0.6s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2.5px solid #ff5287;
+}
+
+/* حل جذري لمشكلة التداخل لخروج النص منسقاً ومنظماً وبخط ممتاز */
+.letter-text {
+    color: #361242;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.8;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    white-space: pre-wrap; 
+    word-break: break-word;
+    padding: 5px;
+}
+
+.envelope {
+    position: absolute;
+    bottom: 0;
+    width: 320px;
+    height: 165px;
+    background: #2ec4b6; 
+    border-radius: 0 0 15px 15px;
+    z-index: 3;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+.envelope::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 0 160px 105px 160px;
+    border-color: transparent #3cd3c5 #3cd3c5 #3cd3c5;
+    z-index: 4;
+    border-radius: 0 0 15px 15px;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: -2px; left: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 95px 160px 0 160px;
+    border-color: #26b0a3 transparent transparent transparent;
+    transform-origin: top;
+    transition: transform 0.4s ease;
+    z-index: 5;
+}
+
+.envelope-seal {
+    position: absolute;
+    top: 60px; left: 142px;
+    font-size: 36px;
+    z-index: 6;
+    transition: opacity 0.3s;
+}
+
+.envelope-container.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-container.open .envelope-seal { opacity: 0; }
+
+.envelope-container.open .letter {
+    transform: translateY(-130px);
+    height: 240px;
+    z-index: 5;
+}
+
+/* تنسيق مشغل الموسيقى البنفسجي */
+.music-player {
+    background: linear-gradient(145deg, #321645, #1f0a2c);
+    border: 4px solid #ff5287;
+    border-radius: 40px;
+    width: 340px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    position: relative;
+}
+
+.badge-container {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+}
+
+.music-badge {
+    background: rgba(255, 82, 135, 0.2);
+    border: 1.5px solid #ff5287;
+    padding: 5px 15px;
+    border-radius: 18px;
+    font-size: 13px;
+    color: #ff7598;
+}
+
+.player-main-img {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #ff5287;
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.player-info h3 { font-size: 20px; margin-bottom: 5px; color: #fff; }
+.player-info p { font-size: 14px; color: #bba2d8; margin-bottom: 15px; }
+.music-subtitle { color: #ff5287; font-weight: bold; font-size: 15px; margin-bottom: 18px; }
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    color: #bba2d8;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 7px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #ff5287;
+    border-radius: 4px;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: #bba2d8;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.play-btn {
+    background: #ff5287;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    color: white;
+    font-size: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(255, 82, 135, 0.4);
+    border: none;
+    cursor: pointer;
+}
+
+.bottom-controls { display: flex; gap: 15px; margin-top: 25px; }
+
+.sub-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    padding: 10px 22px;
+    border-radius: 22px;
+    color: #bba2d8;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.sub-btn:hover {
+    background: rgba(255, 82, 135, 0.1);
+    border-color: #ff5287;
+    color: #fff;
+}
+
+.footer-text { margin-top: 18px; font-size: 13px; color: rgba(255,255,255,0.25); }
+.player-hearts { position: absolute; width: 100%; height: 100%; top: 0; left: 0; }
+
+.mini-heart {
+    position: absolute;
+    font-size: 14px;
+    animation: miniFloat 2s ease-out infinite;
+    bottom: 10px;
+    left: 50%;
+}
+
+@keyframes miniFloat {
+    0% { transform: translate(-50%, 0) scale(0.8); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--randomX)), -100px) scale(1.2); opacity: 0; }
+}
+
+/* التوافق التام والتوسيع الذكي عند فتح الموقع من جهاز الكمبيوتر أو شاشات الآيباد الكبيرة */
+@media (min-width: 768px) {
+    .card-container {
+        max-width: 550px;
+    }
+    .image-box {
+        width: 360px;
+        height: 360px;
+    }
+    .text-box {
+        font-size: 24px;
+    }
+    .btn {
+        font-size: 21px;
+        padding: 16px 45px;
+    }
+    .envelope-container {
+        width: 360px;
+        height: 240px;
+    }
+    .envelope {
+        width: 360px;
+        height: 180px;
+    }
+    .envelope::before {
+        border-width: 0 180px 115px 180px;
+    }
+    .envelope-flap {
+        border-width: 105px 180px 0 180px;
+    }
+    .envelope-seal {
+        left: 160px;
+    }
+    .letter {
+        width: 330px;
+    }
+    .envelope-container.open .letter {
+        transform: translateY(-140px);
+        height: 260px;
+    }
+    .music-player {
+        width: 380px;
+    }
+    .player-main-img {
+        width: 200px;
+        height: 200px;
+    }
+}
